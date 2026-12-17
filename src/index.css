@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1:not(.font-sans), h2:not(.font-sans), h3:not(.font-sans), .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Clean prose styling for Markdown blog articles */
+.prose-editorial {
+  line-height: 1.75;
+  font-size: 1.035rem;
+}
+
+.prose-editorial h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.015em;
+}
+
+.prose-editorial h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.prose-editorial p {
+  margin-bottom: 1.15rem;
+}
+
+.prose-editorial ul,
+.prose-editorial ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.prose-editorial ul {
+  list-style-type: disc;
+}
+
+.prose-editorial ol {
+  list-style-type: decimal;
+}
+
+.prose-editorial li {
+  margin-bottom: 0.45rem;
+}
+
+.prose-editorial pre {
+  background-color: #181320;
+  color: #f3eef7;
+  padding: 1.15rem 1.25rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border: 1px solid #2e253b;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.prose-editorial :not(pre) > code {
+  background-color: rgba(109, 76, 125, 0.1);
+  color: #5b3a6d;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.35rem;
+  font-size: 0.875em;
+}
+
+.dark .prose-editorial :not(pre) > code {
+  background-color: rgba(196, 155, 212, 0.16);
+  color: #e3c8ee;
+}
+
+.prose-editorial blockquote {
+  padding: 0.75rem 1.25rem;
+  margin: 1.5rem 0;
+  border-radius: 0.5rem;
+  background-color: rgba(180, 105, 131, 0.07);
+  border: 1px solid rgba(180, 105, 131, 0.2);
+  font-style: italic;
+}
+
+.prose-editorial a {
+  color: #6d4c7d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dark .prose-editorial a {
+  color: #d2afe0;
+}
+
+/* Syntax highlight tokens */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-title.function_ {
+  color: #e2a8ba;
+}
+.hljs-string,
+.hljs-attr {
+  color: #b7dfb9;
+}
+.hljs-number,
+.hljs-literal {
+  color: #f0c987;
+}
+.hljs-comment {
+  color: #8f849e;
+  font-style: italic;
+}
+.hljs-type,
+.hljs-title.class_ {
+  color: #c49bd4;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
